@@ -328,11 +328,11 @@ export const DEFAULT_CONTENT: Record<string, Record<string, unknown>> = {
   },
   "shipping-info": {
     heroTitle: "Shipping Information",
-    intro: "We are currently shipping within British Columbia (BC) only. We are working on expanding to more provinces soon.",
+    intro: "We ship custom magnets to every province and territory in Canada.",
     sections: [
-      { title: "Where we ship", text: "Orders can currently be delivered to addresses in British Columbia only. If you are outside BC, please contact us and we will let you know as soon as we ship to your area." },
+      { title: "Where we ship", text: "We deliver to addresses anywhere in Canada. Shipping is $6.99 within British Columbia and $8.99 to all other provinces and territories." },
       { title: "Processing time", text: "Every custom magnet is made to order. Once your payment is confirmed, we review your photos, print and pack your order carefully. We will email you when your order ships." },
-      { title: "Shipping costs", text: "A flat shipping rate applies to every order, and orders of $100 or more ship free. The exact amount is shown in your cart and at checkout before you pay." },
+      { title: "Shipping costs", text: "Your shipping rate is based on your province, and orders of $100 or more ship free. The exact amount updates automatically when you choose your province at checkout, before you pay." },
       { title: "Damaged or lost orders", text: "If your order arrives damaged or does not arrive, please email us with your order number and a photo of the package so we can make it right." },
     ],
   },

@@ -8,7 +8,7 @@ export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Shipping",
-  description: "Magnetify shipping rates, free shipping on orders of $100 or more, and where we currently ship (BC only).",
+  description: "Magnetify shipping rates, free shipping on orders of $100 or more, and shipping rates across Canada.",
   alternates: { canonical: "/shipping" },
 };
 
@@ -30,7 +30,18 @@ export default async function ShippingPage() {
           <Truck className="mt-1 h-6 w-6 shrink-0 text-gold" aria-hidden="true" />
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-champagne">Rates</p>
-            <p className="font-display text-lg font-bold text-cream">${cfg.flatShippingRate.toFixed(2)} flat rate</p>
+            {cfg.mode === "zone" && cfg.zones.length ? (
+              <ul className="space-y-0.5 font-display text-base font-bold text-cream">
+                {cfg.zones.map((z) => (
+                  <li key={z.name}>
+                    {z.name}: ${z.rate.toFixed(2)}
+                  </li>
+                ))}
+                <li>All other provinces:${cfg.flatShippingRate.toFixed(2)}</li>
+              </ul>
+            ) : (
+              <p className="font-display text-lg font-bold text-cream">${cfg.flatShippingRate.toFixed(2)} flat rate</p>
+            )}
             {freeShippingText(cfg) ? <p className="text-sm text-gold-light">{freeShippingText(cfg)}</p> : null}
           </div>
         </div>

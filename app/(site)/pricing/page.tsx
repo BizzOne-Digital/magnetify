@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Info } from "lucide-react";
 import { getPageContent, getProducts, getShippingConfig, getSiteSettings } from "@/lib/data";
-import { freeShippingText } from "@/lib/shipping";
+import { freeShippingText, shippingRateText } from "@/lib/shipping";
 import { Truck } from "lucide-react";
 import { PageHero, SectionHeading } from "@/components/site/ui";
 import { BulkPricing } from "@/components/site/BulkPricing";
@@ -78,7 +78,7 @@ export default async function PricingPage() {
             ) : null}
             {shipping.shippingNotice ? <p className="mt-1 text-sm font-bold uppercase tracking-wider text-cream">{shipping.shippingNotice}</p> : null}
             <p className="mt-1 text-xs text-muted">
-              Otherwise ${shipping.flatShippingRate.toFixed(2)} flat rate{shipping.localPickupEnabled ? " · Local pickup available" : ""}
+              Otherwise {shippingRateText(shipping)}{shipping.localPickupEnabled ? " · Local pickup available" : ""}
             </p>
           </div>
         ) : null}

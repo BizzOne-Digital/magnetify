@@ -41,6 +41,16 @@ export function shipsTo(config: ShippingConfig, province?: string) {
   return Boolean(province) && config.allowedProvinces.includes(province!.toUpperCase());
 }
 
+/** e.g. "$6.99 in British Columbia, $8.99 to other provinces" or "$6.99 flat rate" */
+export function shippingRateText(config: ShippingConfig) {
+  const money = (n: number) => `$${n.toFixed(2)}`;
+  if (config.mode === "zone" && config.zones.length) {
+    const zones = config.zones.map((z) => `${money(z.rate)} in ${z.name}`).join(", ");
+    return `${zones}, ${money(config.flatShippingRate)} to other provinces`;
+  }
+  return `${money(config.flatShippingRate)} flat rate`;
+}
+
 /** e.g. "Free shipping on orders of $100 or more" */
 export function freeShippingText(config: ShippingConfig) {
   if (config.freeShippingThreshold <= 0) return "";

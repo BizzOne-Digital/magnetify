@@ -12,7 +12,7 @@ import { renderTile } from "@/lib/cart/render";
 import { newOrderNumber } from "@/lib/orderNumber";
 import { FRAME_RATIO, filledTiles, shapeOf, type TileState } from "@/lib/cart/types";
 import { money, type PricedProduct } from "@/lib/pricing";
-import { PROVINCE_NAMES, freeShippingText, quoteShipping, shipsTo, type ShippingConfig } from "@/lib/shipping";
+import { PROVINCE_NAMES, freeShippingText, quoteShipping, shippingRateText, shipsTo, type ShippingConfig } from "@/lib/shipping";
 
 const PROVINCES = Object.keys(PROVINCE_NAMES);
 
@@ -223,7 +223,7 @@ export function CheckoutForm({
               <ChoiceCard checked={fulfillment === "shipping"} onSelect={() => setFulfillment("shipping")} name="fulfillment" value="shipping" icon={<Truck className="h-5 w-5" />}>
                 Ship to me
                 <span className="block text-xs font-normal text-muted">
-                  {money(shipping.flatShippingRate)} flat{freeShippingText(shipping) ? ` · ${freeShippingText(shipping).toLowerCase()}` : ""}
+                  {shippingRateText(shipping)}{freeShippingText(shipping) ? ` · ${freeShippingText(shipping).toLowerCase()}` : ""}
                 </span>
                 {shipping.shippingNotice ? <span className="mt-1 block text-xs font-semibold text-champagne">{shipping.shippingNotice}</span> : null}
               </ChoiceCard>
