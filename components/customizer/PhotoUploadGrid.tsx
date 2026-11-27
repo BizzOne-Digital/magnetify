@@ -136,8 +136,8 @@ function OctagonGuide({ w, h }: { w: number; h: number }) {
       <polygon points={pts} fill="#fff" stroke="#9a9a9a" strokeWidth="0.02" />
       <text
         x={w / 2}
-        y={0.19}
-        transform={`rotate(180 ${w / 2} 0.19)`}
+        y={0.24}
+        transform={`rotate(180 ${w / 2} 0.24)`}
         textAnchor="middle"
         dominantBaseline="middle"
         fontSize="0.17"

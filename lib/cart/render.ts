@@ -9,7 +9,7 @@ const WEBSITE = "magnetify.ca";
 
 /**
  * Renders the print-ready cut sheet for one magnet at 300 DPI:
- * an octagon (2.75" x 2.75" for 2x2, 3.75" x 2.75" for 2x3) with the finished face in the middle (dotted line),
+ * an octagon (2.75" x 2.75" for 2x2, 3.75" x 2.75" for 2x3) with the finished face in the middle (not outlined on the print),
  * "magnetify.ca" on the top flap and the order number on the bottom flap (both fold behind the magnet).
  */
 export async function renderTile(tile: TileState, size: MagnetShape, orderNumber: string): Promise<Blob> {
@@ -79,22 +79,19 @@ export async function renderTile(tile: TileState, size: MagnetShape, orderNumber
     ctx.restore();
   }
 
-  // Dotted line = finished magnet face.
-  ctx.save();
-  ctx.setLineDash([10, 8]);
-  ctx.lineWidth = 2;
-  ctx.strokeStyle = "rgba(0,0,0,0.55)";
-  ctx.strokeRect(M, M, PW, PH);
-  ctx.restore();
+  // No dotted face line on the print: it showed through on light photos. The face outline is
+  // only drawn on screen (customizer guide) for alignment.
 
   // Flap labels. Top and bottom flaps fold behind, so their text is printed upside down
-  // and reads the right way on the back of the finished magnet.
+  // and reads the right way on the back of the finished magnet. They sit close to the face
+  // (just past the photo bleed) so both stay visible once the flaps are folded.
+  const LABEL_OFFSET = 40; // px from the face edge to the label's centre line
   const labelFamily = getComputedStyle(document.documentElement).getPropertyValue("--font-montserrat").trim() || "Arial";
   ctx.save();
   ctx.fillStyle = "#222";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.translate(SW / 2, M / 2);
+  ctx.translate(SW / 2, M - LABEL_OFFSET);
   ctx.rotate(Math.PI);
   ctx.font = `600 34px ${labelFamily}, Arial, sans-serif`;
   ctx.fillText(WEBSITE, 0, 0, PW - 40);
@@ -103,7 +100,7 @@ export async function renderTile(tile: TileState, size: MagnetShape, orderNumber
   ctx.fillStyle = "#222";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.translate(SW / 2, SH - M / 2);
+  ctx.translate(SW / 2, SH - M + LABEL_OFFSET);
   ctx.rotate(Math.PI);
   ctx.font = `600 26px ${labelFamily}, Arial, sans-serif`;
   ctx.fillText(`Order # ${orderNumber}`, 0, 0, PW - 40);
