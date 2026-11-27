@@ -41,11 +41,12 @@ export interface CartItem {
   createdAt: number;
 }
 
-export const FRAME_RATIO: Record<MagnetShape, number> = { "2x2": 1, "2x3": 2 / 3, "2x3v": 3 / 2 }; // height / width
+// 2x3 magnets finish at 3.2" x 2.2" (measured on the client's press), so the face is sized to that.
+export const FRAME_RATIO: Record<MagnetShape, number> = { "2x2": 1, "2x3": 2.2 / 3.2, "2x3v": 3.2 / 2.2 }; // height / width
 export const PRINT_PX: Record<MagnetShape, { w: number; h: number }> = {
   "2x2": { w: 600, h: 600 },
-  "2x3": { w: 900, h: 600 },
-  "2x3v": { w: 600, h: 900 },
+  "2x3": { w: 960, h: 660 }, // 3.2" x 2.2"
+  "2x3v": { w: 660, h: 960 },
 };
 /** Fold-behind flap on each side of the cut sheet: (2.75" - 2") / 2 = 0.375" at 300 DPI. */
 export const PRINT_FLAP_PX = 113;

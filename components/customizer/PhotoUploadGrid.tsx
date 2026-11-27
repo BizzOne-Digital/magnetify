@@ -27,7 +27,7 @@ export function PhotoUploadGrid({
   const inputs = useRef<Record<string, HTMLInputElement | null>>({});
   const filled = tiles.filter((t) => t.imageKey).length;
   // Cut-sheet geometry in inches: finished face + 3/8" fold-behind flap on every side.
-  const faceW = ratio < 1 ? 3 : 2; // 2x3 horizontal is 3" wide; 2x2 and 2x3 vertical are 2" wide
+  const faceW = ratio === 1 ? 2 : ratio < 1 ? 3.2 : 2.2; // 2x2 face is 2"; 2x3 finishes at 3.2" x 2.2"
   const faceH = faceW * ratio;
   const sheetW = faceW + 0.75;
   const sheetH = faceH + 0.75;

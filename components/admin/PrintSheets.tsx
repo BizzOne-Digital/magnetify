@@ -7,11 +7,12 @@ import { toast } from "sonner";
 // US Letter (8.5" x 11") at 300 DPI.
 const PAGE_W = 2550;
 const PAGE_H = 3300;
-// Cut sheet per magnet at 300 DPI (finished face + 3/8" flap each side).
+// Grid per size. Cells are sized from the artwork itself (300 DPI, face + 3/8" flap each side).
+// 2x3 cut sheets are 3.95" x 2.95"; vertical ones are turned sideways so 6 still fit on a page.
 const LAYOUT = {
-  "2x2": { cw: 826, ch: 826, cols: 3, rows: 3 }, // 2.75" x 2.75", 3 across x 3 down
-  "2x3": { cw: 1126, ch: 826, cols: 2, rows: 3 }, // 3.75" x 2.75" horizontal, 2 across x 3 down
-  "2x3v": { cw: 826, ch: 1126, cols: 3, rows: 2 }, // 2.75" x 3.75" vertical, 3 across x 2 down
+  "2x2": { cols: 3, rows: 3, rotate: false }, // 2.75" x 2.75", 3 across x 3 down
+  "2x3": { cols: 2, rows: 3, rotate: false }, // horizontal, 2 across x 3 down
+  "2x3v": { cols: 2, rows: 3, rotate: true }, // vertical, turned sideways, 2 across x 3 down
 } as const;
 
 function load(src: string) {
@@ -34,8 +35,12 @@ export function PrintSheets({ urls, size, orderNumber }: { urls: string[]; size:
     setBusy(true);
     try {
       const imgs = await Promise.all(urls.map(load));
-      const gapX = (PAGE_W - L.cols * L.cw) / (L.cols + 1);
-      const gapY = (PAGE_H - L.rows * L.ch) / (L.rows + 1);
+      // Cell = largest artwork (after turning vertical ones sideways); never scaled, so it prints at actual size.
+      const cw = Math.max(...imgs.map((im) => (L.rotate ? im.naturalHeight : im.naturalWidth)));
+      const ch = Math.max(...imgs.map((im) => (L.rotate ? im.naturalWidth : im.naturalHeight)));
+      if (L.cols * cw > PAGE_W || L.rows * ch > PAGE_H) throw new Error("Artwork is too large for a Letter page");
+      const gapX = (PAGE_W - L.cols * cw) / (L.cols + 1);
+      const gapY = (PAGE_H - L.rows * ch) / (L.rows + 1);
       for (let p = 0; p < pages; p++) {
         const canvas = document.createElement("canvas");
         canvas.width = PAGE_W;
@@ -46,12 +51,14 @@ export function PrintSheets({ urls, size, orderNumber }: { urls: string[]; size:
         imgs.slice(p * perPage, (p + 1) * perPage).forEach((img, i) => {
           const col = i % L.cols;
           const row = Math.floor(i / L.cols);
-          const x = gapX + col * (L.cw + gapX);
-          const y = gapY + row * (L.ch + gapY);
           // Artwork is already at 300 DPI; draw at native size, centred in its cell.
-          const w = Math.min(img.naturalWidth, L.cw);
-          const h = Math.min(img.naturalHeight, L.ch);
-          ctx.drawImage(img, x + (L.cw - w) / 2, y + (L.ch - h) / 2, w, h);
+          const cx = gapX + col * (cw + gapX) + cw / 2;
+          const cy = gapY + row * (ch + gapY) + ch / 2;
+          ctx.save();
+          ctx.translate(cx, cy);
+          if (L.rotate) ctx.rotate(-Math.PI / 2);
+          ctx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
+          ctx.restore();
         });
         const blob = await new Promise<Blob>((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej(new Error("Render failed"))), "image/jpeg", 0.95));
         const a = document.createElement("a");
