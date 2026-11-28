@@ -51,7 +51,7 @@ export function MagnetCustomizer({
   const [orientation, setOrientation] = useState<Orientation>("horizontal");
   const [tiles, setTiles] = useState<TileState[]>(() =>
     // Deterministic ids for the server render (random ids would break hydration).
-    Array.from({ length: initialProduct?.minOrder ?? 9 }, (_, i) => ({ ...newTile(), id: `slot-${i}` }))
+    Array.from({ length: initialProduct?.minOrder ?? 6 }, (_, i) => ({ ...newTile(), id: `slot-${i}` }))
   );
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [busy, setBusy] = useState<Set<string>>(new Set());
@@ -91,7 +91,7 @@ export function MagnetCustomizer({
         if (d && p && d.tiles.some((t) => t.imageKey) && (!initialSlug || initialSlug === d.slug)) {
           setKind(p.kind);
           setSlug(p.slug);
-          setOrientation(d.orientation ?? "horizontal");
+          setOrientation("horizontal");
           setTiles(padTiles(d.tiles, p.minOrder));
           toast.message("We restored your unsaved design.");
         }
@@ -134,14 +134,6 @@ export function MagnetCustomizer({
       const kept = prev.filter((t) => t.imageKey).map((t) => ({ ...t, ...clampOffset({ ...t, scale: t.scale }, r) }));
       return padTiles(kept, p.minOrder);
     });
-  };
-
-  const changeOrientation = (o: Orientation) => {
-    if (!product || o === orientation) return;
-    const r = FRAME_RATIO[shapeOf(product.size, o)];
-    setOrientation(o);
-    // Photos are re-fitted to the new frame shape.
-    setTiles((prev) => prev.map((t) => (t.imageKey ? { ...t, scale: 1, ...clampOffset({ ...t, scale: 1, x: 0, y: 0 }, r) } : t)));
   };
 
   const changeKind = (k: "photo" | "business") => {
@@ -310,34 +302,9 @@ export function MagnetCustomizer({
           ) : null}
           <SizeSelector products={sizeOptions} value={slug} onChange={changeProduct} />
           {product.size === "2x3" ? (
-            <div>
-              <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-gold-light">Orientation</p>
-              <div className="grid grid-cols-2 gap-1 rounded-xl bg-black/50 p-1" role="radiogroup" aria-label="Magnet orientation">
-                {(
-                  [
-                    ["vertical", "Vertical"],
-                    ["horizontal", "Horizontal"],
-                  ] as const
-                ).map(([o, label]) => (
-                  <button
-                    key={o}
-                    type="button"
-                    role="radio"
-                    aria-checked={orientation === o}
-                    onClick={() => changeOrientation(o)}
-                    className={`flex items-center justify-center gap-1.5 rounded-lg py-2 text-sm font-semibold transition ${
-                      orientation === o ? "bg-gold-metal text-ink" : "text-cream/80 hover:text-gold-light"
-                    }`}
-                  >
-                    <span
-                      className={`inline-block rounded-[2px] border-2 border-current ${o === "vertical" ? "h-4 w-3" : "h-3 w-4"}`}
-                      aria-hidden="true"
-                    />
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <p className="rounded-lg border border-gold/25 bg-black/30 px-3 py-2 text-xs text-cream/85">
+              2x3 magnets are printed horizontally. Need a vertical magnet? Rotate your photo sideways before uploading it.
+            </p>
           ) : null}
           {kind === "business" ? (
             <p className="text-xs text-muted">Upload your logo, business card design or promotional artwork as an image (PNG or JPG).</p>

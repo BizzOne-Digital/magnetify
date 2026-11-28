@@ -10,7 +10,7 @@ const PAGE_H = 3300;
 // Grid per size. Cells are sized from the artwork itself (300 DPI, face + 3/8" flap each side).
 // 2x3 cut sheets are 3.95" x 2.95"; vertical ones are turned sideways so 6 still fit on a page.
 const LAYOUT = {
-  "2x2": { cols: 3, rows: 3, rotate: false }, // 2.75" x 2.75", 3 across x 3 down
+  "2x2": { cols: 2, rows: 3, rotate: false }, // 2.75" x 2.75", 2 across x 3 down
   "2x3": { cols: 2, rows: 3, rotate: false }, // horizontal, 2 across x 3 down
   "2x3v": { cols: 2, rows: 3, rotate: true }, // vertical, turned sideways, 2 across x 3 down
 } as const;
