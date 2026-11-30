@@ -89,9 +89,17 @@ export async function renderTile(tile: TileState, size: MagnetShape, orderNumber
   const labelFamily = getComputedStyle(document.documentElement).getPropertyValue("--font-montserrat").trim() || "Arial";
   ctx.save();
   ctx.fillStyle = "#222";
-  ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.translate(SW / 2, M - LABEL_OFFSET);
+  if (size === "2x3") {
+    // 2x3: the client wants the website at the right-hand edge of the photo as seen on the back.
+    // Seen from the back the sheet is mirrored left/right, so that is the face's left edge here;
+    // after the 180° turn the end of the text sits at that edge.
+    ctx.textAlign = "right";
+    ctx.translate(M + 20, M - LABEL_OFFSET);
+  } else {
+    ctx.textAlign = "center";
+    ctx.translate(SW / 2, M - LABEL_OFFSET);
+  }
   ctx.rotate(Math.PI);
   ctx.font = `600 34px ${labelFamily}, Arial, sans-serif`;
   ctx.fillText(WEBSITE, 0, 0, PW - 40);
