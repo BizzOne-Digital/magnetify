@@ -82,37 +82,30 @@ export async function renderTile(tile: TileState, size: MagnetShape, orderNumber
   // No dotted face line on the print: it showed through on light photos. The face outline is
   // only drawn on screen (customizer guide) for alignment.
 
-  // Flap labels. Top and bottom flaps fold behind, so their text is printed upside down
-  // and reads the right way on the back of the finished magnet. They sit close to the face
-  // (just past the photo bleed) so both stay visible once the flaps are folded.
-  const LABEL_OFFSET = 40; // px from the face edge to the label's centre line
+  // Flap labels: "magnetify.ca" on the top and bottom flaps, the order number on the left and right
+  // flaps. Each label is centred along its edge, set tight against the photo (just past the bleed)
+  // so it shows on the narrow folded edge. Top/bottom labels are upside down on the sheet and the
+  // side labels turned a quarter, so all four read the right way (top towards the photo) on the
+  // back of the finished magnet.
+  const LABEL_PX = 24;
+  const LABEL_OFFSET = BLEED + LABEL_PX / 2 + 6; // px from the face edge to the label's centre line
   const labelFamily = getComputedStyle(document.documentElement).getPropertyValue("--font-montserrat").trim() || "Arial";
-  ctx.save();
-  ctx.fillStyle = "#222";
-  ctx.textBaseline = "middle";
-  if (size === "2x3") {
-    // 2x3: the client wants the website at the right-hand edge of the photo as seen on the back.
-    // Seen from the back the sheet is mirrored left/right, so that is the face's left edge here;
-    // after the 180° turn the end of the text sits at that edge.
-    ctx.textAlign = "right";
-    ctx.translate(M + 20, M - LABEL_OFFSET);
-  } else {
+  const label = (text: string, x: number, y: number, angle: number, maxW: number) => {
+    ctx.save();
+    ctx.fillStyle = "#222";
     ctx.textAlign = "center";
-    ctx.translate(SW / 2, M - LABEL_OFFSET);
-  }
-  ctx.rotate(Math.PI);
-  ctx.font = `600 34px ${labelFamily}, Arial, sans-serif`;
-  ctx.fillText(WEBSITE, 0, 0, PW - 40);
-  ctx.restore();
-  ctx.save();
-  ctx.fillStyle = "#222";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.translate(SW / 2, SH - M + LABEL_OFFSET);
-  ctx.rotate(Math.PI);
-  ctx.font = `600 26px ${labelFamily}, Arial, sans-serif`;
-  ctx.fillText(`Order # ${orderNumber}`, 0, 0, PW - 40);
-  ctx.restore();
+    ctx.textBaseline = "middle";
+    ctx.font = `600 ${LABEL_PX}px ${labelFamily}, Arial, sans-serif`;
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.fillText(text, 0, 0, maxW);
+    ctx.restore();
+  };
+  const order = `Order # ${orderNumber}`;
+  label(WEBSITE, SW / 2, M - LABEL_OFFSET, Math.PI, PW - 40); // top
+  label(WEBSITE, SW / 2, SH - M + LABEL_OFFSET, Math.PI, PW - 40); // bottom
+  label(order, M - LABEL_OFFSET, SH / 2, -Math.PI / 2, PH - 40); // left
+  label(order, SW - M + LABEL_OFFSET, SH / 2, Math.PI / 2, PH - 40); // right
 
   // Cut line on top.
   ctx.save();

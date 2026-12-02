@@ -52,7 +52,7 @@ export function PhotoUploadGrid({
             const selected = t.id === selectedId;
             return (
               <li key={t.id} className="relative" style={{ aspectRatio: `${sheetW} / ${sheetH}` }}>
-                <OctagonGuide w={sheetW} h={sheetH} atEdge={ratio < 1} />
+                <OctagonGuide w={sheetW} h={sheetH} />
                 <div
                   className="absolute"
                   style={{ left: `${(0.375 / sheetW) * 100}%`, top: `${(0.375 / sheetH) * 100}%`, width: `${(faceW / sheetW) * 100}%`, height: `${(faceH / sheetH) * 100}%` }}
@@ -127,28 +127,36 @@ export function PhotoUploadGrid({
   );
 }
 
-/** Octagon cut line with "magnetify.ca" upside down on the top flap, as on the printed sheet. */
-function OctagonGuide({ w, h, atEdge }: { w: number; h: number; atEdge: boolean }) {
-  // 2x3: website sits at the photo edge (matches the print); otherwise centred.
-  const tx = atEdge ? 0.375 + 0.07 : w / 2;
+/** Octagon cut line with the flap labels (website top and bottom, order number on the sides), as on the printed sheet. */
+function OctagonGuide({ w, h }: { w: number; h: number }) {
   const c = 0.75;
   const pts = `${c},0 ${w - c},0 ${w},${c} ${w},${h - c} ${w - c},${h} ${c},${h} 0,${h - c} 0,${c}`;
+  const d = 0.375 - 0.12; // label line, just outside the photo
+  const labels: [string, number, number, number][] = [
+    ["magnetify.ca", w / 2, d, 180],
+    ["magnetify.ca", w / 2, h - d, 180],
+    ["Order #", d, h / 2, -90],
+    ["Order #", w - d, h / 2, 90],
+  ];
   return (
     <svg viewBox={`-0.02 -0.02 ${w + 0.04} ${h + 0.04}`} className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
       <polygon points={pts} fill="#fff" stroke="#9a9a9a" strokeWidth="0.02" />
-      <text
-        x={tx}
-        y={0.24}
-        transform={`rotate(180 ${tx} 0.24)`}
-        textAnchor={atEdge ? "end" : "middle"}
-        dominantBaseline="middle"
-        fontSize="0.17"
-        fontWeight="600"
-        fill="#555"
-        fontFamily="var(--font-montserrat), sans-serif"
-      >
-        magnetify.ca
-      </text>
+      {labels.map(([t, x, y, a], i) => (
+        <text
+          key={i}
+          x={x}
+          y={y}
+          transform={`rotate(${a} ${x} ${y})`}
+          textAnchor="middle"
+          dominantBaseline="middle"
+          fontSize="0.1"
+          fontWeight="600"
+          fill="#555"
+          fontFamily="var(--font-montserrat), sans-serif"
+        >
+          {t}
+        </text>
+      ))}
     </svg>
   );
 }
