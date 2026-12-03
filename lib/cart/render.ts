@@ -46,10 +46,20 @@ export async function renderTile(tile: TileState, size: MagnetShape, orderNumber
   // Photo: face plus a small bleed so the magnet edge is covered.
   const ratio = FRAME_RATIO[size];
   const { w, h } = drawSize(tile, ratio);
-  const dw = w * PW;
-  const dh = h * PH;
   const cx = M + (0.5 + tile.x) * PW;
   const cy = M + (0.5 + tile.y) * PH;
+  // The editor only guarantees the photo covers the face. Grow it (about its own centre, as little
+  // as needed) so it also fills the bleed on every side; otherwise a white strip is left there and
+  // the flap labels on that side end up further from the photo than the others.
+  const grow = Math.max(
+    1,
+    (2 * (cx - (M - BLEED))) / (w * PW),
+    (2 * (M + PW + BLEED - cx)) / (w * PW),
+    (2 * (cy - (M - BLEED))) / (h * PH),
+    (2 * (M + PH + BLEED - cy)) / (h * PH),
+  );
+  const dw = w * PW * grow;
+  const dh = h * PH * grow;
   ctx.save();
   ctx.beginPath();
   ctx.rect(M - BLEED, M - BLEED, PW + 2 * BLEED, PH + 2 * BLEED);
