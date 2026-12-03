@@ -255,6 +255,7 @@ export const DEFAULT_CONTENT: Record<string, Record<string, unknown>> = {
     faqTitle: "Frequently Asked Questions",
     faqs: [
       { q: "What sizes do you offer?", a: "2x2 inch square magnets and 2x3 inch rectangle magnets (minimum 6 of either)." },
+      { q: "How do I get the best print quality?", a: "For best results, please upload bright and clear photos. Well-lit, in-focus photos taken straight from your phone camera print sharp and vivid. Avoid dark, blurry, screenshot or heavily zoomed-in photos." },
       { q: "Can I add text to my magnets?", a: "Yes. Add names, dates or a short message, choose the colour and drag it exactly where you want it." },
       { q: "Do you offer bulk pricing?", a: "Yes. Pricing drops automatically once your cart has 50+ magnets, and again at 100+." },
       { q: "Can I order business magnets?", a: "Absolutely. Upload your logo, business card design or promotional artwork using the Business option." },
@@ -323,6 +324,7 @@ export const DEFAULT_CONTENT: Record<string, Record<string, unknown>> = {
     faqs: [
       { q: "How do bulk discounts work?", a: "Bulk pricing applies automatically to your whole cart once you reach the total number of magnets shown." },
       { q: "Is there a minimum order?", a: "Yes. Both 2x2 and 2x3 magnets have a minimum of 6 per design set." },
+      { q: "How do I get the best print quality?", a: "For best results, please upload bright and clear photos. Well-lit, in-focus photos taken straight from your phone camera print sharp and vivid. Avoid dark, blurry, screenshot or heavily zoomed-in photos." },
       { q: "Can I return custom magnets?", a: "Custom magnets are made just for you, so they are final sale and non-refundable." },
     ],
   },

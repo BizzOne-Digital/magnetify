@@ -37,7 +37,7 @@ export default async function ShippingPage() {
                     {z.name}: ${z.rate.toFixed(2)}
                   </li>
                 ))}
-                <li>All other provinces:${cfg.flatShippingRate.toFixed(2)}</li>
+                <li>All other provinces: ${cfg.flatShippingRate.toFixed(2)}</li>
               </ul>
             ) : (
               <p className="font-display text-lg font-bold text-cream">${cfg.flatShippingRate.toFixed(2)} flat rate</p>
