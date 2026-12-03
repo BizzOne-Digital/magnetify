@@ -75,7 +75,10 @@ export async function renderTile(tile: TileState, size: MagnetShape, orderNumber
     ctx.shadowColor = "rgba(0,0,0,0.55)";
     ctx.shadowBlur = fontPx * 0.25;
     ctx.fillStyle = tile.textColor;
-    ctx.fillText(tile.text.trim(), M + tile.textX * PW, M + tile.textY * PH, PW * 0.94);
+    const rot = ((tile.textRotation ?? 0) * Math.PI) / 180;
+    ctx.translate(M + tile.textX * PW, M + tile.textY * PH);
+    ctx.rotate(rot);
+    ctx.fillText(tile.text.trim(), 0, 0, (tile.textRotation ?? 0) % 180 ? PH * 0.94 : PW * 0.94);
     ctx.restore();
   }
 
@@ -94,11 +97,14 @@ export async function renderTile(tile: TileState, size: MagnetShape, orderNumber
     ctx.save();
     ctx.fillStyle = "#222";
     ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
+    ctx.textBaseline = "alphabetic";
     ctx.font = `600 ${LABEL_PX}px ${labelFamily}, Arial, sans-serif`;
     ctx.translate(x, y);
     ctx.rotate(angle);
-    ctx.fillText(text, 0, 0, maxW);
+    // Centre the actual ink (not the em box) on the label line, so every label sits the same
+    // distance from the photo whichever way it is turned.
+    const m = ctx.measureText(text);
+    ctx.fillText(text, 0, (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2, maxW);
     ctx.restore();
   };
   const order = `Order # ${orderNumber}`;

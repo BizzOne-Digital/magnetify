@@ -58,6 +58,7 @@ export function TileView({
             top: `${tile.textY * 100}%`,
             color: tile.textColor,
             fontSize: `${tile.textSize * 100}cqw`,
+            rotate: `${tile.textRotation ?? 0}deg`,
             ...magnetFontStyle(tile.textFont),
           }}
         >

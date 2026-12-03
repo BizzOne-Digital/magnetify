@@ -150,6 +150,7 @@ export function CheckoutForm({
             textColor: t.textColor,
             textSize: t.textSize,
             textFont: t.textFont ?? "classic",
+            textRotation: t.textRotation ?? 0,
           })),
         })),
         socialConsent: consent,

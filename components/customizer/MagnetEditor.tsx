@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ImageIcon, Move, RefreshCw, RotateCcw, Trash2, Type, ZoomIn, ZoomOut } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ImageIcon, Move, RefreshCw, RotateCcw, RotateCw, Trash2, Type, ZoomIn, ZoomOut } from "lucide-react";
 import { usePhotoUrl } from "@/components/customizer/TileView";
 import { clampOffset, imageStyle } from "@/lib/cart/geometry";
 import { TEXT_COLORS, type TileState } from "@/lib/cart/types";
@@ -185,7 +185,7 @@ export function MagnetEditor({
               className={`absolute -translate-x-1/2 -translate-y-1/2 cursor-move whitespace-nowrap rounded border border-dashed px-1.5 [text-shadow:0_1px_6px_rgba(0,0,0,0.6)] ${
                 textMode ? "border-promo bg-black/20" : "border-cream/70"
               }`}
-              style={{ left: `${tile.textX * 100}%`, top: `${tile.textY * 100}%`, color: tile.textColor, fontSize: `${tile.textSize * 100}cqw`, ...magnetFontStyle(tile.textFont) }}
+              style={{ left: `${tile.textX * 100}%`, top: `${tile.textY * 100}%`, color: tile.textColor, fontSize: `${tile.textSize * 100}cqw`, rotate: `${tile.textRotation ?? 0}deg`, ...magnetFontStyle(tile.textFont) }}
             >
               {tile.text}
             </span>
@@ -285,6 +285,17 @@ export function MagnetEditor({
                 onChange={(e) => onChange({ textSize: Number(e.target.value) })}
                 className="h-2 flex-1 accent-[#D4AF37]"
               />
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm inline-flex items-center gap-1.5 px-3"
+                onClick={() => onChange({ textRotation: ((tile.textRotation ?? 0) + 90) % 360 })}
+                aria-label={`Rotate text. Currently ${tile.textRotation ?? 0} degrees`}
+              >
+                <RotateCw className="h-4 w-4" aria-hidden="true" /> Rotate text
+              </button>
+              <span className="text-xs text-muted">Use this if your photo is turned sideways.</span>
             </div>
             <div>
               <p className="mb-1.5 text-xs text-muted">Font</p>

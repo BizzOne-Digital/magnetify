@@ -27,6 +27,7 @@ export const tileSchema = z.object({
   textColor: z.string().regex(/^#[0-9a-fA-F]{6}$/),
   textSize: z.number().finite().min(0.01).max(0.3),
   textFont: z.enum(MAGNET_FONT_IDS).default("classic"),
+  textRotation: z.union([z.literal(0), z.literal(90), z.literal(180), z.literal(270)]).default(0),
 });
 
 export const orderSchema = z

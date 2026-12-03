@@ -90,6 +90,7 @@ export interface TileConfig {
   textColor: string;
   textSize: number;
   textFont?: string;
+  textRotation?: number;
 }
 const TileSchema = new Schema(
   {
@@ -104,6 +105,7 @@ const TileSchema = new Schema(
     textColor: String,
     textSize: Number,
     textFont: { type: String, default: "classic" },
+    textRotation: { type: Number, default: 0 },
   },
   { _id: false }
 );

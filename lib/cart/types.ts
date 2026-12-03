@@ -28,6 +28,8 @@ export interface TileState {
   textSize: number;
   /** Font id from lib/cart/fonts.ts (older saved tiles may not have it). */
   textFont?: string;
+  /** Text rotation in degrees (0, 90, 180, 270), e.g. for a photo that was turned sideways. */
+  textRotation?: number;
 }
 
 export interface CartItem {

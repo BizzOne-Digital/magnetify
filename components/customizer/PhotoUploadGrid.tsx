@@ -44,7 +44,8 @@ export function PhotoUploadGrid({
           </span>
         </div>
         <p className="mb-2 px-1 text-[11px] text-[#6b6b6b] sm:text-xs">
-          Keep your photo and text inside the dotted line. The outer edge folds behind the magnet for a clean finish.
+          <strong className="font-semibold text-[#3a3a3a]">For best results, please upload bright and clear photos.</strong> Keep your photo and
+          text inside the dotted line. The outer edge folds behind the magnet for a clean finish.
         </p>
         <ul className={`grid grid-cols-2 gap-1.5 rounded-lg bg-white p-3 shadow-[0_4px_18px_rgba(0,0,0,0.35)] sm:gap-3 sm:p-5`}>
           {tiles.map((t, i) => {
