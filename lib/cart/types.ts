@@ -30,6 +30,8 @@ export interface TileState {
   textFont?: string;
   /** Text rotation in degrees (0, 90, 180, 270), e.g. for a photo that was turned sideways. */
   textRotation?: number;
+  /** How many magnets to print from this design (1 to MAX_COPIES). */
+  copies?: number;
 }
 
 export interface CartItem {
@@ -75,4 +77,11 @@ export function newTile(): TileState {
 
 export function filledTiles(item: Pick<CartItem, "tiles">) {
   return item.tiles.filter((t) => t.imageKey);
+}
+
+export const MAX_COPIES = 100;
+export const copiesOf = (t: { copies?: number }) => Math.min(MAX_COPIES, Math.max(1, Math.floor(t.copies ?? 1)));
+/** Total magnets in a design set: every uploaded photo times its copies. */
+export function magnetCount(item: Pick<CartItem, "tiles">) {
+  return filledTiles(item).reduce((s, t) => s + copiesOf(t), 0);
 }

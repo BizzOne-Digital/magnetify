@@ -8,12 +8,12 @@ import { useCart } from "@/components/cart/CartProvider";
 import { TileView } from "@/components/customizer/TileView";
 import { calculatePricing, money, type PricedProduct } from "@/lib/pricing";
 import { freeShippingText, quoteShipping, type ShippingConfig } from "@/lib/shipping";
-import { FRAME_RATIO, filledTiles, shapeOf } from "@/lib/cart/types";
+import { FRAME_RATIO, magnetCount, shapeOf } from "@/lib/cart/types";
 
 export function useCartPricing(products: PricedProduct[]) {
   const { items } = useCart();
   return useMemo(
-    () => calculatePricing(products, items.map((i) => ({ productSlug: i.productSlug, quantity: filledTiles(i).length }))),
+    () => calculatePricing(products, items.map((i) => ({ productSlug: i.productSlug, quantity: magnetCount(i) }))),
     [items, products]
   );
 }
@@ -47,8 +47,8 @@ export function CartView({ products, shipping, finalSaleNotice }: { products: Pr
       <ul className="space-y-4" aria-label="Cart items">
         {items.map((item) => {
           const p = productBySlug.get(item.productSlug);
-          const line = pricing.lines.find((l) => l.productSlug === item.productSlug && l.quantity === filledTiles(item).length);
-          const qty = filledTiles(item).length;
+          const line = pricing.lines.find((l) => l.productSlug === item.productSlug && l.quantity === magnetCount(item));
+          const qty = magnetCount(item);
           const ratio = FRAME_RATIO[shapeOf(item.size, item.orientation)];
           return (
             <li key={item.id} className="card-gold p-4 sm:p-5">

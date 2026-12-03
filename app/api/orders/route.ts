@@ -29,7 +29,7 @@ export async function POST(req: Request) {
     const products = toPricedProducts(await getProducts());
     const pricing = calculatePricing(
       products,
-      input.items.map((i) => ({ productSlug: i.productSlug, quantity: i.tiles.length }))
+      input.items.map((i) => ({ productSlug: i.productSlug, quantity: i.tiles.reduce((s, t) => s + t.copies, 0) }))
     );
     if (pricing.errors.length) return fail(pricing.errors[0], 422);
 

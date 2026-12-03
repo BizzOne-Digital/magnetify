@@ -28,6 +28,7 @@ export const tileSchema = z.object({
   textSize: z.number().finite().min(0.01).max(0.3),
   textFont: z.enum(MAGNET_FONT_IDS).default("classic"),
   textRotation: z.union([z.literal(0), z.literal(90), z.literal(180), z.literal(270)]).default(0),
+  copies: z.number().int().min(1).max(100).default(1),
 });
 
 export const orderSchema = z

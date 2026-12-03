@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ImageIcon, Move, RefreshCw, RotateCcw, RotateCw, Trash2, Type, ZoomIn, ZoomOut } from "lucide-react";
 import { usePhotoUrl } from "@/components/customizer/TileView";
 import { clampOffset, imageStyle } from "@/lib/cart/geometry";
-import { TEXT_COLORS, type TileState } from "@/lib/cart/types";
+import { MAX_COPIES, TEXT_COLORS, copiesOf, type TileState } from "@/lib/cart/types";
 import { MAGNET_FONTS, getMagnetFont, magnetFontStyle } from "@/lib/cart/fonts";
 
 const MIN_SCALE = 1;
@@ -344,6 +344,25 @@ export function MagnetEditor({
             <p className="text-xs text-muted">Tip: choose “Move text”, then drag the text anywhere on the magnet.</p>
           </div>
         ) : null}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-3 rounded-lg border border-gold/30 bg-black/30 p-3">
+        <label htmlFor={`copies-${tile.id}`} className="text-sm font-semibold text-cream">
+          Copies of this magnet
+        </label>
+        <select
+          id={`copies-${tile.id}`}
+          className="input w-24 py-1.5"
+          value={copiesOf(tile)}
+          onChange={(e) => onChange({ copies: Number(e.target.value) })}
+        >
+          {Array.from({ length: MAX_COPIES }, (_, i) => i + 1).map((n) => (
+            <option key={n} value={n}>
+              {n}
+            </option>
+          ))}
+        </select>
+        <span className="text-xs text-muted">Need the same design many times (e.g. a logo)? Choose how many.</span>
       </div>
 
       <div className="grid grid-cols-3 gap-2">

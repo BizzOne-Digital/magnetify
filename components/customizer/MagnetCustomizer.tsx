@@ -11,7 +11,7 @@ import { MagnetEditor } from "@/components/customizer/MagnetEditor";
 import { StepBar } from "@/components/customizer/StepBar";
 import { ingestPhoto } from "@/lib/cart/imageStore";
 import { clampOffset } from "@/lib/cart/geometry";
-import { FRAME_RATIO, filledTiles, newTile, shapeOf, type CartItem, type Orientation, type TileState } from "@/lib/cart/types";
+import { FRAME_RATIO, filledTiles, magnetCount, newTile, shapeOf, type CartItem, type Orientation, type TileState } from "@/lib/cart/types";
 import { money, type PricedProduct } from "@/lib/pricing";
 
 const DRAFT_KEY = "magnetify-draft-v1";
@@ -114,7 +114,7 @@ export function MagnetCustomizer({
     }
   }, [tiles, slug, orientation, hydrated, editingItemId, variant]);
 
-  const filled = tiles.filter((t) => t.imageKey).length;
+  const filled = magnetCount({ tiles }); // magnets, counting copies
   const min = product?.minOrder ?? 1;
   const selected = tiles.find((t) => t.id === selectedId) ?? null;
   const selectedIndex = tiles.findIndex((t) => t.id === selectedId);
@@ -212,8 +212,8 @@ export function MagnetCustomizer({
     if (!product) return;
     if (busy.size > 0) return toast.error("Please wait for your photos to finish loading.");
     const done = filledTiles({ tiles });
-    if (done.length < product.minOrder) {
-      return toast.error(`Please upload at least ${product.minOrder} photos for ${product.shortName}. You have ${done.length}.`);
+    if (filled < product.minOrder) {
+      return toast.error(`The minimum order is ${product.minOrder} magnets for ${product.shortName}. You have ${filled}. Upload more photos or add copies.`);
     }
     const item: CartItem = {
       id: editingItemId ?? `ci_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
@@ -230,7 +230,7 @@ export function MagnetCustomizer({
     } catch {
       /* ignore */
     }
-    toast.success(editingItemId ? "Cart updated" : `${done.length} magnets added to your cart`);
+    toast.success(editingItemId ? "Cart updated" : `${filled} magnets added to your cart`);
     router.push("/cart");
   };
 
@@ -374,7 +374,7 @@ export function MagnetCustomizer({
         <div className="flex-1">
           <div className="flex items-baseline justify-between gap-3 sm:justify-start">
             <p className="font-display font-bold text-cream">
-              {filled} / {min} {product.kind === "business" ? "designs" : "photos"} added
+              {filled} / {min} magnets added
             </p>
             <p className="text-sm text-muted">
               {product.shortName} · {money(product.salePrice)} each

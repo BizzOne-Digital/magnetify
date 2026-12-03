@@ -10,7 +10,7 @@ import { useCartPricing } from "@/components/cart/CartView";
 import { TileView } from "@/components/customizer/TileView";
 import { renderTile } from "@/lib/cart/render";
 import { newOrderNumber } from "@/lib/orderNumber";
-import { FRAME_RATIO, filledTiles, shapeOf, type TileState } from "@/lib/cart/types";
+import { FRAME_RATIO, copiesOf, filledTiles, magnetCount, shapeOf, type TileState } from "@/lib/cart/types";
 import { money, type PricedProduct } from "@/lib/pricing";
 import { PROVINCE_NAMES, freeShippingText, quoteShipping, shippingRateText, shipsTo, type ShippingConfig } from "@/lib/shipping";
 
@@ -151,6 +151,7 @@ export function CheckoutForm({
             textSize: t.textSize,
             textFont: t.textFont ?? "classic",
             textRotation: t.textRotation ?? 0,
+            copies: copiesOf(t),
           })),
         })),
         socialConsent: consent,
@@ -335,7 +336,7 @@ export function CheckoutForm({
         <h2 className="section-title text-gold-metal text-xl">Order Review</h2>
         <ul className="space-y-3">
           {items.map((it) => {
-            const line = pricing.lines.find((l) => l.productSlug === it.productSlug && l.quantity === filledTiles(it).length);
+            const line = pricing.lines.find((l) => l.productSlug === it.productSlug && l.quantity === magnetCount(it));
             return (
               <li key={it.id} className="flex gap-3">
                 <div className="w-14 shrink-0 overflow-hidden rounded-md border border-white/10">

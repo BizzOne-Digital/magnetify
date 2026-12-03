@@ -45,7 +45,7 @@ export default async function AdminOrderDetail({ params }: PageProps<"/admin/ord
                   <p className="text-sm">
                     {item.quantity} × {money(item.unitPrice)} = <strong className="text-gold-light">{money(item.lineTotal)}</strong>
                   </p>
-                  <PrintSheets urls={c ? c.tiles.map((t) => t.printUrl) : item.previewUrls} size={item.size === "2x3" && c?.orientation === "vertical" ? "2x3v" : item.size} orderNumber={o.orderNumber} />
+                  <PrintSheets urls={c ? c.tiles.flatMap((t) => Array<string>(t.copies ?? 1).fill(t.printUrl)) : item.previewUrls} size={item.size === "2x3" && c?.orientation === "vertical" ? "2x3v" : item.size} orderNumber={o.orderNumber} />
                 </div>
                 <ul className="grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-6">
                   {(c?.tiles ?? item.previewUrls.map((u) => ({ printUrl: u, text: "" }))).map((t, i) => (
@@ -56,6 +56,7 @@ export default async function AdminOrderDetail({ params }: PageProps<"/admin/ord
                       </a>
                       <a href={t.printUrl} download className="flex items-center gap-1 text-[11px] text-muted hover:text-gold-light">
                         <Download className="h-3 w-3" aria-hidden="true" /> #{i + 1}
+                        {"copies" in t && Number(t.copies ?? 1) > 1 ? ` · ×${Number(t.copies)} copies` : ""}
                         {t.text ? ` · “${t.text}”` : ""}
                       </a>
                     </li>

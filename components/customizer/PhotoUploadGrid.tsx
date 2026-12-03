@@ -40,7 +40,7 @@ export function PhotoUploadGrid({
         <div className="mb-2 flex items-center justify-between px-1 text-[11px] font-medium text-[#6b6b6b] sm:text-xs">
           <span>Page 1 – {ratio === 1 ? "2x2 Magnets" : "2x3 Magnets"}</span>
           <span>
-            {filled} / {tiles.length} photos
+            {filled} / {tiles.length} photos{tiles.some((t) => t.imageKey && (t.copies ?? 1) > 1) ? ` · ${tiles.reduce((n, t) => n + (t.imageKey ? (t.copies ?? 1) : 0), 0)} magnets` : ""}
           </span>
         </div>
         <p className="mb-2 px-1 text-[11px] text-[#6b6b6b] sm:text-xs">
@@ -78,13 +78,18 @@ export function PhotoUploadGrid({
                     <button
                       type="button"
                       onClick={() => onSelect(t.id)}
-                      className={`block w-full overflow-hidden border transition ${
+                      className={`relative block w-full overflow-hidden border transition ${
                         selected ? "border-gold ring-2 ring-gold shadow-[0_0_14px_rgba(212,175,55,0.55)]" : "border-[#d4d4d4] hover:ring-2 hover:ring-gold/60"
                       }`}
                       aria-label={`Edit magnet ${i + 1}`}
                       aria-pressed={selected}
                     >
                       <TileView tile={t} ratio={ratio} />
+                      {(t.copies ?? 1) > 1 ? (
+                        <span className="absolute bottom-1 left-1 rounded-full bg-black/75 px-2 py-0.5 text-[10px] font-bold text-gold-light sm:text-xs">
+                          ×{t.copies} copies
+                        </span>
+                      ) : null}
                     </button>
                     <button
                       type="button"
