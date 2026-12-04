@@ -277,7 +277,7 @@ export const DEFAULT_CONTENT: Record<string, Record<string, unknown>> = {
   about: {
     heroTitle: "Turning Moments Into Memories",
     heroText:
-      "Magnetify turns your photographs into personalized fridge magnets — small, durable keepsakes that keep the people, pets and places you love in sight every day.",
+      "Magnetify turns your photographs into personalized fridge magnets — small, high quality, durable keepsakes that keep the people, pets and places you love in sight every day.",
     heroImage: IMG.kitchen,
     sections: [
       {
