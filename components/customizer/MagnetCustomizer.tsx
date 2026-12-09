@@ -51,7 +51,7 @@ export function MagnetCustomizer({
   const [orientation, setOrientation] = useState<Orientation>("horizontal");
   const [tiles, setTiles] = useState<TileState[]>(() =>
     // Deterministic ids for the server render (random ids would break hydration).
-    Array.from({ length: initialProduct?.minOrder ?? 6 }, (_, i) => ({ ...newTile(), id: `slot-${i}` }))
+    Array.from({ length: initialProduct?.minOrder ?? 4 }, (_, i) => ({ ...newTile(), id: `slot-${i}` }))
   );
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [busy, setBusy] = useState<Set<string>>(new Set());
