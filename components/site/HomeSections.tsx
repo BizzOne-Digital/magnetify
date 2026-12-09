@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, BadgeCheck, DollarSign, ShieldCheck, Smartphone, WandSparkles } from "lucide-react";
 import { getSafeImageUrl } from "@/lib/imageUrl";
 import { SectionHeading } from "@/components/site/ui";
+import { Highlight } from "@/components/site/Highlight";
 
 export function Occasions({ title, subtitle, items }: { title: string; subtitle: string; items: { title: string; text: string; image: string }[] }) {
   if (!items?.length) return null;
@@ -80,7 +81,7 @@ export function HomeFaq({ title, faqs }: { title: string; faqs: { q: string; a: 
                 </span>
               </span>
             </summary>
-            <p className="mt-3 leading-relaxed text-cream/80">{f.a}</p>
+            <p className="mt-3 leading-relaxed text-cream/80"><Highlight text={f.a} /></p>
           </details>
         ))}
       </div>

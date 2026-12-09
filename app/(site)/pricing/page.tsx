@@ -6,6 +6,7 @@ import { freeShippingText, shippingRateText } from "@/lib/shipping";
 import { Truck } from "lucide-react";
 import { PageHero, SectionHeading } from "@/components/site/ui";
 import { BulkPricing } from "@/components/site/BulkPricing";
+import { Highlight } from "@/components/site/Highlight";
 
 export const revalidate = 60;
 
@@ -93,7 +94,7 @@ export default async function PricingPage() {
                     <span className="text-gold transition-transform group-open:rotate-45" aria-hidden="true">+</span>
                   </span>
                 </summary>
-                <p className="mt-3 text-cream/80">{f.a}</p>
+                <p className="mt-3 text-cream/80"><Highlight text={f.a} /></p>
               </details>
             ))}
           </div>
