@@ -3,12 +3,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Briefcase, Camera, ImagePlus, Plus, ShoppingCart } from "lucide-react";
+import { Briefcase, Camera, ImagePlus, Plus, Puzzle, ShoppingCart } from "lucide-react";
 import { useCart } from "@/components/cart/CartProvider";
 import { SizeSelector } from "@/components/customizer/SizeSelector";
 import { PhotoUploadGrid, openFilePicker } from "@/components/customizer/PhotoUploadGrid";
 import { MagnetEditor } from "@/components/customizer/MagnetEditor";
 import { StepBar } from "@/components/customizer/StepBar";
+import { PuzzleBuilder } from "@/components/customizer/PuzzleBuilder";
 import { ingestPhoto } from "@/lib/cart/imageStore";
 import { clampOffset } from "@/lib/cart/geometry";
 import { FRAME_RATIO, filledTiles, magnetCount, newTile, shapeOf, type CartItem, type Orientation, type TileState } from "@/lib/cart/types";
@@ -57,6 +58,7 @@ export function MagnetCustomizer({
   const [busy, setBusy] = useState<Set<string>>(new Set());
   const [editingItemId, setEditingItemId] = useState<string | null>(null);
   const [hydrated, setHydrated] = useState(false);
+  const [showPuzzle, setShowPuzzle] = useState(false);
   const editorRef = useRef<HTMLDivElement>(null);
   const sizeRef = useRef<HTMLDivElement>(null);
   const [sizeConfirmed, setSizeConfirmed] = useState(false);
@@ -313,6 +315,26 @@ export function MagnetCustomizer({
 
         {/* Middle: grid */}
         <div className="rounded-xl border border-gold/20 bg-black/20 p-3 sm:p-4">
+          {product.size === "2x2" && kind === "photo" ? (
+            showPuzzle ? (
+              <div className="mb-4">
+                <PuzzleBuilder
+                  onClose={() => setShowPuzzle(false)}
+                  onCreate={(pieces) => {
+                    if (filled > 0 && !confirm("Creating a puzzle replaces the photos you have uploaded. Continue?")) return;
+                    setTiles(pieces);
+                    setSelectedId(null);
+                    setShowPuzzle(false);
+                    toast.success(`Puzzle created: ${pieces.length} magnets`);
+                  }}
+                />
+              </div>
+            ) : (
+              <button type="button" onClick={() => setShowPuzzle(true)} className="btn btn-secondary btn-sm mb-4 w-full">
+                <Puzzle className="h-4 w-4" aria-hidden="true" /> Make a photo puzzle (one photo, many magnets)
+              </button>
+            )
+          ) : null}
           <PhotoUploadGrid
             tiles={tiles}
             ratio={ratio}

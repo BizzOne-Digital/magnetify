@@ -54,7 +54,7 @@ export const ACCEPTED_PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp", "i
 export const MAX_PHOTO_BYTES = 25 * 1024 * 1024;
 
 /** Validates, downscales (keeps phones fast) and stores a photo. Returns its key and dimensions. */
-export async function ingestPhoto(file: File): Promise<{ key: string; w: number; h: number }> {
+export async function ingestPhoto(file: File, maxPx = MAX_SOURCE_PX): Promise<{ key: string; w: number; h: number }> {
   if (!file.type.startsWith("image/")) throw new Error("Please choose an image file.");
   if (file.size > MAX_PHOTO_BYTES) throw new Error("That photo is larger than 25MB.");
   const src = URL.createObjectURL(file);
@@ -65,7 +65,7 @@ export async function ingestPhoto(file: File): Promise<{ key: string; w: number;
     URL.revokeObjectURL(src);
     throw new Error("This photo format is not supported by your browser. Please use JPG or PNG.");
   }
-  const ratio = Math.min(1, MAX_SOURCE_PX / Math.max(img.naturalWidth, img.naturalHeight));
+  const ratio = Math.min(1, maxPx / Math.max(img.naturalWidth, img.naturalHeight));
   const w = Math.round(img.naturalWidth * ratio);
   const h = Math.round(img.naturalHeight * ratio);
   const canvas = document.createElement("canvas");
