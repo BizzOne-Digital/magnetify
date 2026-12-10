@@ -22,7 +22,6 @@ export function CartView({ products, shipping, finalSaleNotice }: { products: Pr
   const { items, ready, removeItem } = useCart();
   const pricing = useCartPricing(products);
   const ship = quoteShipping({ subtotal: pricing.subtotal, fulfillment: "shipping", totalMagnets: pricing.totalMagnets }, shipping);
-  const total = pricing.subtotal + (ship.available ? ship.amount : 0);
   const productBySlug = new Map(products.map((p) => [p.slug, p]));
 
   if (!ready) {
@@ -126,15 +125,6 @@ export function CartView({ products, shipping, finalSaleNotice }: { products: Pr
               <Tag className="h-4 w-4" aria-hidden="true" /> {pricing.tierLabel} applied
             </p>
           ) : null}
-          <Row label="Subtotal" value={money(pricing.subtotal)} />
-          <Row
-            label={
-              <span className="inline-flex items-center gap-1.5">
-                <Truck className="h-4 w-4" aria-hidden="true" /> {ship.label} (est.)
-              </span>
-            }
-            value={ship.available ? (ship.amount === 0 ? "Free" : money(ship.amount)) : "—"}
-          />
         </dl>
         {ship.freeShippingRemaining && ship.freeShippingRemaining > 0 ? (
           <p className="rounded-lg bg-gold/10 px-3 py-2 text-xs text-gold-light">
@@ -148,9 +138,12 @@ export function CartView({ products, shipping, finalSaleNotice }: { products: Pr
         ) : null}
         <div className="gold-divider" />
         <div className="flex items-baseline justify-between">
-          <span className="font-display font-bold text-cream">Estimated total</span>
-          <span className="font-display text-2xl font-extrabold text-gold-light">{money(total)}</span>
+          <span className="font-display font-bold text-cream">Subtotal</span>
+          <span className="font-display text-2xl font-extrabold text-gold-light">{money(pricing.subtotal)}</span>
         </div>
+        <p className="flex items-center gap-1.5 text-sm text-cream/80">
+          <Truck className="h-4 w-4 text-gold" aria-hidden="true" /> Shipping calculated at checkout
+        </p>
         {pricing.errors.length ? (
           <ul className="space-y-1 text-sm text-promo">
             {pricing.errors.map((e) => (

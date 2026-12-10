@@ -59,6 +59,7 @@ export function MagnetCustomizer({
   const [editingItemId, setEditingItemId] = useState<string | null>(null);
   const [hydrated, setHydrated] = useState(false);
   const [showPuzzle, setShowPuzzle] = useState(false);
+  const gridRef = useRef<HTMLDivElement>(null);
   const editorRef = useRef<HTMLDivElement>(null);
   const sizeRef = useRef<HTMLDivElement>(null);
   const [sizeConfirmed, setSizeConfirmed] = useState(false);
@@ -302,7 +303,35 @@ export function MagnetCustomizer({
               ))}
             </div>
           ) : null}
-          <SizeSelector products={sizeOptions} value={slug} onChange={changeProduct} />
+          <SizeSelector
+            products={sizeOptions}
+            value={slug}
+            onChange={(next) => {
+              setShowPuzzle(false);
+              changeProduct(next);
+            }}
+          />
+          {kind === "photo" ? (
+            <button
+              type="button"
+              onClick={() => {
+                const square = products.find((x) => x.kind === "photo" && x.size === "2x2");
+                if (square && square.slug !== slug) changeProduct(square.slug);
+                setShowPuzzle(true);
+                if (window.innerWidth < 1024) setTimeout(() => gridRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
+              }}
+              aria-pressed={showPuzzle}
+              className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left transition ${
+                showPuzzle ? "border-gold bg-gold/10" : "border-gold/30 hover:border-gold"
+              }`}
+            >
+              <Puzzle className="h-6 w-6 shrink-0 text-gold" aria-hidden="true" />
+              <span>
+                <span className="block font-display text-sm font-bold text-cream">Photo Puzzle</span>
+                <span className="block text-xs text-muted">One photo split into 2x2 magnets</span>
+              </span>
+            </button>
+          ) : null}
           {product.size === "2x3" ? (
             <p className="rounded-lg border border-gold/25 bg-black/30 px-3 py-2 text-xs text-cream/85">
               2x3 magnets are printed horizontally. Need a vertical magnet? Rotate your photo sideways before uploading it.
@@ -314,7 +343,7 @@ export function MagnetCustomizer({
         </div>
 
         {/* Middle: grid */}
-        <div className="rounded-xl border border-gold/20 bg-black/20 p-3 sm:p-4">
+        <div ref={gridRef} className="scroll-mt-24 rounded-xl border border-gold/20 bg-black/20 p-3 sm:p-4">
           {product.size === "2x2" && kind === "photo" ? (
             showPuzzle ? (
               <div className="mb-4">
@@ -329,11 +358,7 @@ export function MagnetCustomizer({
                   }}
                 />
               </div>
-            ) : (
-              <button type="button" onClick={() => setShowPuzzle(true)} className="btn btn-secondary btn-sm mb-4 w-full">
-                <Puzzle className="h-4 w-4" aria-hidden="true" /> Make a photo puzzle (one photo, many magnets)
-              </button>
-            )
+            ) : null
           ) : null}
           <PhotoUploadGrid
             tiles={tiles}
