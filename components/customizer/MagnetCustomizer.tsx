@@ -311,6 +311,11 @@ export function MagnetCustomizer({
               changeProduct(next);
             }}
           />
+          {product.size === "2x3" ? (
+            <p className="rounded-lg border border-gold/25 bg-black/30 px-3 py-2 text-xs text-cream/85">
+              2x3 magnets are printed horizontally. Need a vertical magnet? Rotate your photo sideways before uploading it.
+            </p>
+          ) : null}
           {kind === "photo" ? (
             <button
               type="button"
@@ -331,11 +336,6 @@ export function MagnetCustomizer({
                 <span className="block text-xs text-muted">One photo split into 2x2 magnets</span>
               </span>
             </button>
-          ) : null}
-          {product.size === "2x3" ? (
-            <p className="rounded-lg border border-gold/25 bg-black/30 px-3 py-2 text-xs text-cream/85">
-              2x3 magnets are printed horizontally. Need a vertical magnet? Rotate your photo sideways before uploading it.
-            </p>
           ) : null}
           {kind === "business" ? (
             <p className="text-xs text-muted">Upload your logo, business card design or promotional artwork as an image (PNG or JPG).</p>
