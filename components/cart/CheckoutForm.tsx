@@ -115,7 +115,8 @@ export function CheckoutForm({
         while (queue.length) {
           const job = queue.shift()!;
           const blob = await renderTile(job.tile, shapeOf(items[job.itemIdx].size, items[job.itemIdx].orientation), number);
-          urls.set(job.tile.id, await uploadArtwork(blob));
+          // Keyed by cart item AND tile: tile ids (e.g. "slot-0") repeat across cart items.
+          urls.set(`${job.itemIdx}:${job.tile.id}`, await uploadArtwork(blob));
           done++;
           setProgress({ done, total: all.length });
         }
@@ -135,12 +136,12 @@ export function CheckoutForm({
           postalCode: get("postalCode").toUpperCase(),
           country: "Canada",
         },
-        items: items.map((it) => ({
+        items: items.map((it, itemIdx) => ({
           productSlug: it.productSlug,
           orientation: it.size === "2x3" ? (it.orientation ?? "horizontal") : undefined,
           tiles: filledTiles(it).map((t) => ({
             id: t.id,
-            printUrl: urls.get(t.id)!,
+            printUrl: urls.get(`${itemIdx}:${t.id}`)!,
             x: t.x,
             y: t.y,
             scale: t.scale,

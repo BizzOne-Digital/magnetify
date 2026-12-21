@@ -224,7 +224,8 @@ export function MagnetCustomizer({
       size: product.size,
       kind: product.kind,
       orientation: product.size === "2x3" ? orientation : undefined,
-      tiles: done,
+      // Give placeholder slots ("slot-0"...) a unique id, so tiles never share ids across cart items.
+      tiles: done.map((t) => (t.id.startsWith("slot-") ? { ...t, id: newTile().id } : t)),
       createdAt: Date.now(),
     };
     cart.upsertItem(item);
