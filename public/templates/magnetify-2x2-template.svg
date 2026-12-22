@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Magnetify 2x2 cut template, actual size (print at 100%). Photo goes inside the dashed box, extending 0.06" past it (bleed). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="2.75in" height="2.75in" viewBox="0 0 2.75 2.75">
+  <polygon points="0.75,0 2,0 2.75,0.75 2.75,2 2,2.75 0.75,2.75 0,2 0,0.75" fill="#fff" stroke="#555" stroke-width="0.007"/>
+  <rect x="0.315" y="0.315" width="2.12" height="2.12" fill="#eee"/>
+  <rect x="0.375" y="0.375" width="2" height="2" fill="none" stroke="#000" stroke-width="0.007" stroke-dasharray="0.03 0.03"/>
+  <text x="1.375" y="1.375" text-anchor="middle" dominant-baseline="middle" font-family="Arial" font-size="0.12" fill="#999">Photo 2x2 (2" x 2")</text>
+  <text x="1.375" y="0.245" transform="rotate(180 1.375 0.245)" text-anchor="middle" dominant-baseline="middle" font-family="Montserrat, Arial, sans-serif" font-weight="600" font-size="0.08" fill="#222">magnetify.ca</text>
+  <text x="1.375" y="2.505" transform="rotate(180 1.375 2.505)" text-anchor="middle" dominant-baseline="middle" font-family="Montserrat, Arial, sans-serif" font-weight="600" font-size="0.08" fill="#222">magnetify.ca</text>
+  <text x="0.245" y="1.375" transform="rotate(-90 0.245 1.375)" text-anchor="middle" dominant-baseline="middle" font-family="Montserrat, Arial, sans-serif" font-weight="600" font-size="0.08" fill="#222">Order #</text>
+  <text x="2.505" y="1.375" transform="rotate(90 2.505 1.375)" text-anchor="middle" dominant-baseline="middle" font-family="Montserrat, Arial, sans-serif" font-weight="600" font-size="0.08" fill="#222">Order #</text>
+</svg>

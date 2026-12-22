@@ -375,7 +375,7 @@ export function MagnetCustomizer({
             onRemove={removeTile}
           />
           <div className="mt-4 flex flex-wrap items-center gap-2">
-            <button type="button" onClick={addSlot} className="btn btn-ghost btn-sm">
+            <button type="button" onClick={addSlot} className="btn btn-primary btn-sm">
               <Plus className="h-4 w-4" aria-hidden="true" /> Add another magnet
             </button>
             <button
