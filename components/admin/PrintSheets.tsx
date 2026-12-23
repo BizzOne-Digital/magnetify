@@ -26,13 +26,14 @@ function load(src: string) {
 
 /** Lays an order line's magnet artworks onto Letter pages, ready to print at 100% (actual size). */
 export function PrintSheets({ urls, size, orderNumber }: { urls: string[]; size: string; orderNumber: string }) {
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState<number | null>(null);
   const L = LAYOUT[size as keyof typeof LAYOUT] ?? LAYOUT["2x2"];
   const perPage = L.cols * L.rows;
   const pages = Math.ceil(urls.length / perPage);
 
-  async function run() {
-    setBusy(true);
+  // One page per click: browsers often block several automatic downloads from one click.
+  async function run(page: number) {
+    setBusy(page);
     try {
       const imgs = await Promise.all(urls.map(load));
       // Cell = largest artwork (after turning vertical ones sideways); never scaled, so it prints at actual size.
@@ -41,7 +42,7 @@ export function PrintSheets({ urls, size, orderNumber }: { urls: string[]; size:
       if (L.cols * cw > PAGE_W || L.rows * ch > PAGE_H) throw new Error("Artwork is too large for a Letter page");
       const gapX = (PAGE_W - L.cols * cw) / (L.cols + 1);
       const gapY = (PAGE_H - L.rows * ch) / (L.rows + 1);
-      for (let p = 0; p < pages; p++) {
+      for (let p = page; p <= page; p++) {
         const canvas = document.createElement("canvas");
         canvas.width = PAGE_W;
         canvas.height = PAGE_H;
@@ -67,18 +68,31 @@ export function PrintSheets({ urls, size, orderNumber }: { urls: string[]; size:
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 5000);
       }
-      toast.success(`${pages} Letter page${pages > 1 ? "s" : ""} downloaded. Print at 100% / actual size.`);
+      toast.success(`Page ${page + 1} of ${pages} downloaded. Print at 100% / actual size.`);
     } catch (e) {
       toast.error((e as Error).message);
     } finally {
-      setBusy(false);
+      setBusy(null);
     }
   }
 
   return (
-    <button type="button" onClick={run} disabled={busy || !urls.length} className="btn-gold inline-flex items-center gap-1.5 px-3 py-1.5 text-xs">
-      <Printer className="h-3.5 w-3.5" aria-hidden="true" />
-      {busy ? "Preparing…" : `Download print sheet${pages > 1 ? "s" : ""} (${pages})`}
-    </button>
+    <div className="flex flex-wrap gap-2">
+      {Array.from({ length: pages }, (_, p) => {
+        const count = Math.min(perPage, urls.length - p * perPage);
+        return (
+          <button
+            key={p}
+            type="button"
+            onClick={() => run(p)}
+            disabled={busy !== null || !urls.length}
+            className="btn-gold inline-flex items-center gap-1.5 px-3 py-1.5 text-xs"
+          >
+            <Printer className="h-3.5 w-3.5" aria-hidden="true" />
+            {busy === p ? "Preparing…" : `Print sheet page ${p + 1} of ${pages} (${count} magnet${count > 1 ? "s" : ""})`}
+          </button>
+        );
+      })}
+    </div>
   );
 }
